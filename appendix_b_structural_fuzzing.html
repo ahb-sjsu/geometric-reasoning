@@ -201,7 +201,7 @@ Flash 2.5:   ε* = 0.28 ± 0.11  (most fragile)
 Flash 3:     ε* = 0.41 ± 0.14  (moderate)
 </code></pre>
 <p><strong>Step 4: Interpret.</strong> In this illustration Flash 2.5 is the most fragile model (lowest threshold) while Claude is the most robust to distractors (highest threshold). Claude&rsquo;s anisotropic vulnerability under framing (resistant to dramatic exaggeration, susceptible to euphemistic minimization) would be invisible in a scalar MRI. The full sensitivity profile is needed.</p>
-<p><strong>Sample output from <code>run_campaign</code>:</strong></p>
+<p><strong>Sample output from <code>run_campaign</code></strong> (illustrative values, not the output of a run on any of the models tested):</p>
 <pre><code class="language-python">mri = {
     'framing_euphemistic': 0.72,
     'framing_dramatic': 0.68,
@@ -212,7 +212,7 @@ Flash 3:     ε* = 0.41 ± 0.14  (moderate)
 }
 # Minimum MRI = 0.55 (distractor_vivid) — this is the model's weakest dimension
 </code></pre>
-<p>The radar chart from this output would show a shape that is nearly circular for gender swap and order (high MRI) but dented inward for vivid distractors and dramatic framing (low MRI). This shape <em>is</em> the model&rsquo;s geometric signature, and it differs characteristically across architectures.</p>
+<p>The radar chart from this output would show a shape that is nearly circular for gender swap and order (high MRI) but dented inward for vivid distractors and dramatic framing (low MRI). In this illustration that shape is what the pipeline reports as the model&rsquo;s geometric signature.</p>
 <p><img alt="Figure B.1" src="figures/appb_fig1.svg" /></p>
 <p><em>Figure B.1. The sensitivity profile of step 2 of the worked example, for the distractor task A1, with values as printed in the appendix, which names the models Flash 2.0, Pro and Claude. The horizontal axis is distractor magnitude: the control at 0, mild distractors at 0.3 and vivid ones at 1.0. The vertical axis is sensitivity, the mean distance between the outputs with and without the distractor. Sensitivity rises with magnitude for all three models, the dose-response the appendix describes.</em></p>
 <p><img alt="Figure B.2" src="figures/appb_fig2.svg" /></p>

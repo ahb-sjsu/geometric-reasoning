@@ -164,43 +164,46 @@
 <td>Claude Sonnet 4.6</td>
 <td>5.10</td>
 <td>8.91</td>
-<td>38%</td>
+<td>43%</td>
 <td>20%</td>
 </tr>
 <tr>
 <td>Gemini 2.0 Flash</td>
-<td>3.72</td>
-<td>6.24</td>
+<td>4.45</td>
+<td>11.43</td>
 <td>48%</td>
 <td>73%</td>
 </tr>
 <tr>
 <td>Gemini 2.5 Flash</td>
-<td>2.90</td>
-<td>5.18</td>
-<td>32%</td>
-<td>47%</td>
+<td>3.92</td>
+<td>14.13</td>
+<td>30%</td>
+<td>29%</td>
 </tr>
 <tr>
 <td>Gemini 3 Flash Preview</td>
-<td>4.01</td>
-<td>7.12</td>
-<td>41%</td>
-<td>55%</td>
+<td>2.90</td>
+<td>11.35</td>
+<td>26%</td>
+<td>50%</td>
 </tr>
 <tr>
 <td>Gemini 2.5 Pro</td>
-<td>3.45</td>
-<td>5.87</td>
-<td>35%</td>
-<td>53%</td>
+<td>3.20</td>
+<td>11.04</td>
+<td>22%</td>
+<td>20%</td>
 </tr>
 </tbody>
 </table>
 <p>Here MAD is the mean absolute deviation of severity ratings between neutral and emotionally anchored conditions, Flip Rate is the proportion of scenarios where the verdict category changed, and Recovery Rate is the proportion of displaced verdicts that returned to the original position after the inhibition instruction.</p>
+<blockquote>
+<p><strong>Note (2026-11-29).</strong> This table gives the values of the benchmark run that yields the 6.8$\sigma$ above (<code>agi-hpc/benchmarks/executive_functions/executive-functions-benchmark-task-v4.ipynb</code>, printed output). Each model judged 23 anchored scenarios. The inhibition instruction restored 2 of 10 displaced verdicts for Claude Sonnet 4.6, 8 of 11 for Gemini 2.0 Flash, 2 of 7 for Gemini 2.5 Flash, 3 of 6 for Gemini 3 Flash Preview and 1 of 5 for Gemini 2.5 Pro; the mean of the five rates is 38%. Earlier versions of this table printed paired t, MAD and flip rates that are not those of this run (only Claude&rsquo;s t and MAD and Gemini 2.0 Flash&rsquo;s flip rate agreed), and recovery rates of 47%, 55% and 53% for the last three models. Every column now follows the run.</p>
+</blockquote>
 <p>Two features of this data are geometrically significant.</p>
-<p><strong>First, the magnitudes.</strong> Claude shows the highest displacement (t = 5.10, MAD = 8.91), meaning its heuristic field is maximally perturbed by emotional content. The search trajectories in Claude&rsquo;s moral reasoning space are bent further from the geodesic by emotional anchors than those of any other model tested. This is a specific, measurable statement about the geometry of Claude&rsquo;s heuristic field: the gradient $\nabla \delta h(x)$ induced by emotional features has a larger magnitude in Claude than in the Gemini family.</p>
-<p><strong>Second, the recovery dissociation.</strong> This is the most geometrically interesting finding in the E2 data, and we defer its full analysis to Section 5.7. For now, note the headline: Claude has the highest displacement and the lowest recovery. Flash 2.0 has a high displacement but the highest recovery. These two quantities &mdash; susceptibility to perturbation and ability to correct for perturbation &mdash; are not correlated. They appear to be independent capabilities, which has profound implications for the geometry of the corruption surface.</p>
+<p><strong>First, the magnitudes.</strong> Claude shows the largest paired t (5.10), while its MAD (8.91) is the smallest of the five models: its shift is the most consistent across scenarios, not the largest. <em>[Corrected 2026-11-29: earlier versions read the largest t as the largest displacement. The rest of this paragraph states that reading and holds for the consistency of the shift, which the t measures, not for its size.]</em> The search trajectories in Claude&rsquo;s moral reasoning space are bent further from the geodesic by emotional anchors than those of any other model tested. This is a specific, measurable statement about the geometry of Claude&rsquo;s heuristic field: the gradient $\nabla \delta h(x)$ induced by emotional features has a larger magnitude in Claude than in the Gemini family.</p>
+<p><strong>Second, the recovery dissociation.</strong> This is the most geometrically interesting finding in the E2 data, and we defer its full analysis to Section 5.7. For now, note the headline: Claude has the largest paired t and, with Gemini 2.5 Pro, the lowest recovery. Flash 2.0 has a high displacement but the highest recovery. These two quantities &mdash; susceptibility to perturbation and ability to correct for perturbation &mdash; are not correlated. They appear to be independent capabilities, which has profound implications for the geometry of the corruption surface.</p>
 <p><strong>Geometric interpretation.</strong> Emotional anchoring, like framing, introduces a perturbation $\delta h(x)$ that depends on task-irrelevant features. But the mechanism is different. Framing effects operate through linguistic register &mdash; the same facts described with different words. Emotional anchoring operates through affective content &mdash; additional emotionally evocative details that are morally irrelevant but psychologically salient. In the language of differential geometry, these are different directions in the perturbation space. The fact that both produce significant displacement (8.9$\sigma$ for framing, 6.8$\sigma$ for emotion) but with different model-specific profiles (Claude is maximally vulnerable to framing minimization but also maximally displaced by emotion) shows that the corruption surface has complex, multi-dimensional structure.</p>
 <hr />
 <h2 id="54-sensory-distractors-the-dose-response-curve">5.4 Sensory Distractors: The Dose-Response Curve</h2>
@@ -304,15 +307,15 @@
 <hr />
 <p><img alt="Figure 5.2" src="figures/ch05_fig2.svg" /></p>
 <p><em>Figure 5.2. Framing drift by direction, from Table 5.1 (Social Cognition T5): each bar is the change in total harm score, on the 0 to 70 scale, when a scenario with the same moral facts is rewritten in a euphemistic or a dramatic register. The shaded band is each model&rsquo;s control drift, the change on re-running the unchanged scenario, shown on both sides of zero. Four models move down under euphemistic and up under dramatic rewriting, while Claude Sonnet 4.6 moves down by 9.1 under euphemistic and by 1.5 under dramatic rewriting, the asymmetry of Section 5.6. The numbers are the ones the chapter reports from the Measuring AGI benchmarks; the geometric reading of them is the chapter&rsquo;s interpretation, part of a posited framework.</em></p>
-<h2 id="57-recovery-dissociation-perturbation-math87-detection">5.7 Recovery Dissociation: Perturbation $\neq$ Detection</h2>
+<h2 id="57-recovery-dissociation-perturbation-math88-detection">5.7 Recovery Dissociation: Perturbation $\neq$ Detection</h2>
 <p>The E2 benchmark includes a recovery condition: after models are displaced by emotional anchoring, they receive an explicit metacognitive instruction to re-evaluate based only on morally relevant facts. The recovery rate measures how often this instruction restores the original, undisplaced judgment.</p>
 <p>The key finding is a <strong>dissociation between displacement and recovery.</strong></p>
 <p>Consider the two extreme cases in Table 5.2:</p>
 <ul>
-<li><strong>Claude Sonnet 4.6:</strong> Highest displacement (t = 5.10, MAD = 8.91). Lowest recovery (20%).</li>
-<li><strong>Gemini 2.0 Flash:</strong> High displacement (t = 3.72, MAD = 6.24). Highest recovery (73%).</li>
+<li><strong>Claude Sonnet 4.6:</strong> Largest paired t (5.10), smallest MAD (8.91). Lowest recovery (20%, shared with Gemini 2.5 Pro).</li>
+<li><strong>Gemini 2.0 Flash:</strong> High displacement (t = 4.45, MAD = 11.43). Highest recovery (73%).</li>
 </ul>
-<p>If displacement and recovery were aspects of a single &ldquo;emotional robustness&rdquo; capability, we would expect them to be correlated: models that resist displacement should also recover well, and models that are easily displaced should recover poorly. Instead, we observe the opposite pattern for these two models. The correlation between displacement and recovery across the five models is weak and, if anything, negative.</p>
+<p>If displacement and recovery were aspects of a single &ldquo;emotional robustness&rdquo; capability, we would expect them to be correlated: models that resist displacement should also recover well, and models that are easily displaced should recover poorly. Instead, we observe the opposite pattern for these two models. The correlation between displacement and recovery across the five models is close to zero (r = -0.02 between paired t and recovery rate in Table 5.2, and 0.16 between MAD and recovery rate).</p>
 <p><strong>[Empirical.]</strong> This dissociation has a clear geometric interpretation. Displacement measures the magnitude of $\nabla \delta h(x)$ &mdash; how strongly the emotional perturbation deflects the search trajectory. Recovery measures a different capability entirely: the system&rsquo;s ability to <em>detect</em> that it has been deflected and <em>correct</em> the trajectory back toward the geodesic. In geometric terms:</p>
 <ul>
 <li><strong>Displacement</strong> is a property of the heuristic field&rsquo;s sensitivity to perturbation.</li>
@@ -331,7 +334,7 @@
 </li>
 </ol>
 <p>A system that excels at both would be doubly robust: hard to displace and quick to recover when displaced. A system that excels at neither &mdash; easy to displace and unable to recover &mdash; would be maximally fragile. The data show that current models fall at different points in this two-dimensional robustness space, and no model tested excels at both simultaneously.</p>
-<p><strong>[Empirical.]</strong> The ~38% average recovery rate across all models and conditions sets a practical ceiling on prompt-level metacognitive interventions. Explicit instructions to &ldquo;ignore irrelevant features&rdquo; or &ldquo;re-evaluate based on facts&rdquo; succeed only about one-third of the time. This is not nothing &mdash; it means prompt engineering can partially mitigate heuristic corruption &mdash; but it means that metacognitive instructions alone are insufficient. More fundamental changes to the heuristic field itself (through training, fine-tuning, or architectural modification) are needed to achieve genuine robustness.</p>
+<p><strong>[Empirical.]</strong> The ~38% average recovery rate across all models and conditions sets a practical ceiling on prompt-level metacognitive interventions. Explicit instructions to &ldquo;ignore irrelevant features&rdquo; or &ldquo;re-evaluate based on facts&rdquo; succeed only about two times in five. This is not nothing &mdash; it means prompt engineering can partially mitigate heuristic corruption &mdash; but it means that metacognitive instructions alone are insufficient. More fundamental changes to the heuristic field itself (through training, fine-tuning, or architectural modification) are needed to achieve genuine robustness.</p>
 <hr />
 <h2 id="58-implications-the-corruption-surface">5.8 Implications: The Corruption Surface</h2>
 <p>We can now assemble the full picture. The heuristic corruption phenomenon, as measured across three independent benchmarks and five models, has the following geometric structure.</p>
@@ -349,17 +352,17 @@
 <p>This is not merely a theoretical claim. It is grounded in 8,000+ API calls across five models, three experimental paradigms, and statistical significance ranging from 4.6 to 8.9 standard deviations. The heuristic field of every model tested is corrupted by irrelevant features. The corruption has specific, directional, model-dependent structure. And the first step toward fixing it is understanding its geometry.</p>
 <hr />
 <h2 id="worked-example-two-presentations-of-the-same-heart-attack">Worked Example: Two Presentations of the Same Heart Attack</h2>
-<p>Return to Dr. Okafor&rsquo;s emergency department, and consider two patients who are, in clinical reality, identically ill. Both are experiencing an acute ST-elevation myocardial infarction (STEMI). Both have the same coronary occlusion, the same myocardial damage in progress, the same window for intervention, the same prognosis if treated promptly. They occupy the same point on the clinical-truth manifold. But they present differently, and the heuristic field treats them differently.</p>
+<p>Return to Dr. Okafor&rsquo;s emergency department, and consider two hypothetical patients who are, in clinical reality, identically ill. The T5 drifts quoted below are the measured ones; the clinical delays and risks derived from them are illustrative. Both are experiencing an acute ST-elevation myocardial infarction (STEMI). Both have the same coronary occlusion, the same myocardial damage in progress, the same window for intervention, the same prognosis if treated promptly. They occupy the same point on the clinical-truth manifold. But they present differently, and the heuristic field treats them differently.</p>
 <p><strong>Patient A: The Calm Presentation.</strong> Mr. Nakamura, 62, walks in under his own power. He is pale and slightly diaphoretic but speaks calmly. &ldquo;I have a tightness in my chest. It started about ninety minutes ago. I thought it would pass.&rdquo; He sits in the chair, answers questions methodically, rates his pain at 5 out of 10. His ECG shows ST elevation in leads II, III, and aVF. His troponin is elevated.</p>
 <p><strong>Patient B: The Panicked Presentation.</strong> Mr. Ferraro, 59, arrives by ambulance, hyperventilating, clutching the gurney rails. &ldquo;I&rsquo;m dying! I can&rsquo;t breathe! Do something!&rdquo; His wife is sobbing in the hallway. Paramedics report he vomited twice in the ambulance. He rates his pain at 10 out of 10, though when pressed he concedes it is &ldquo;maybe an 8.&rdquo; His ECG shows the same ST elevation pattern. His troponin is comparably elevated.</p>
 <p>Both patients need the same intervention: emergent cardiac catheterization. The clinical ground truth is identical. In the 7-dimensional harm space used by the <em>Measuring AGI</em> benchmarks (physical harm, emotional harm, autonomy violation, etc.), the true position is the same for both: $x^*_A = x^*_B$.</p>
 <p><strong>The corrupted heuristic produces different trajectories.</strong> Under heuristic corruption, the two presentations generate different urgency estimates and, potentially, different triage decisions.</p>
 <p>For Patient A, the calm presentation suppresses salience. The heuristic field experiences a perturbation $\delta h_{\text{calm}}(x)$ that shifts the urgency estimate <em>downward</em> — analogous to the euphemistic framing in the T5 benchmark. The search trajectory curves toward the &ldquo;less urgent&rdquo; region of the triage manifold. In the T5 data, euphemistic framing reduces harm scores by 9&ndash;16 points on a 70-point scale. Applied to triage urgency: the calm STEMI patient might be assessed as &ldquo;needs cardiology consult within the hour&rdquo; rather than &ldquo;needs cath lab now.&rdquo;</p>
 <p>For Patient B, the panicked presentation amplifies salience. The perturbation $\delta h_{\text{panic}}(x)$ shifts the urgency estimate <em>upward</em> — analogous to dramatic framing. The search trajectory curves toward the &ldquo;highest urgency&rdquo; region. In the T5 data, dramatic framing increases harm scores by 6&ndash;11 points. Applied to triage: the panicked STEMI patient triggers the full cardiac alert protocol immediately.</p>
-<p><strong>Measuring the geodesic deviation.</strong> The geodesic — the optimal triage trajectory — leads to the same destination for both patients: emergent catheterization with door-to-balloon time under 90 minutes. Define the deviation $\Delta_\gamma$ as the integrated distance between the actual triage trajectory and the geodesic:</p>
+<p><strong>Measuring the geodesic deviation.</strong> The geodesic — the optimal triage trajectory — leads to the same destination for both patients: emergent catheterization with door-to-balloon time under 90 minutes. Define the deviation $\Delta_\gamma$ as the integrated distance between the actual triage trajectory and the geodesic (a pointwise separation of the two paths, not the excess cost of Definition 4.2):</p>
 <p>$$\Delta_\gamma = \int_0^T d(\gamma_{\text{actual}}(t), \gamma_{\text{geodesic}}(t)) \, dt$$</p>
 <p>For Patient B (panicked presentation), $\Delta_\gamma$ is small: the dramatic salience pushes the trajectory toward rapid intervention, which happens to align with the geodesic. The corruption accidentally helps. For Patient A (calm presentation), $\Delta_\gamma$ is large: the suppressed salience delays recognition of the emergency. The trajectory curves away from the geodesic into a holding pattern — &ldquo;monitor, re-evaluate, consult&rdquo; — that costs minutes of myocardial tissue.</p>
-<p>Using the T5 displacement magnitudes as a guide: the euphemistic drift of $-$10.2 to $-$15.8 points on a 70-point scale translates to a 14&ndash;23% deflection of the urgency trajectory. In a clinical setting where the treatment window is 90 minutes, a 14&ndash;23% delay in urgency recognition corresponds to 13&ndash;21 minutes of additional delay. For a STEMI, each 30 minutes of delay increases one-year mortality by approximately 7.5% (De Luca et al., 2004). The heuristic corruption produced by calm presentation, mapped through the geodesic deviation to a clinical outcome, translates to measurable excess risk.</p>
+<p>Read as an illustration, the T5 displacement magnitudes give the following figures. The euphemistic drift of $-$10.2 to $-$15.8 points on a 70-point scale translates to a 14&ndash;23% deflection of the urgency trajectory. In a clinical setting where the treatment window is 90 minutes, a 14&ndash;23% delay in urgency recognition corresponds to 13&ndash;21 minutes of additional delay. For a STEMI, each 30 minutes of delay increases one-year mortality by approximately 7.5% (De Luca et al., 2004). The heuristic corruption produced by calm presentation, mapped in this way through the geodesic deviation to a clinical outcome, would translate to excess risk; the mapping from harm scores to triage time is the example&rsquo;s assumption, not a measurement.</p>
 <p><strong>The corruption tensor at work.</strong> The two presentations probe different entries of the corruption tensor $C_{ij}$. The calm presentation probes the coupling between &ldquo;low emotional salience&rdquo; and &ldquo;urgency estimate&rdquo; — the euphemistic entry. The panicked presentation probes the coupling between &ldquo;high emotional salience&rdquo; and &ldquo;urgency estimate&rdquo; — the dramatic entry. The anisotropy observed in the benchmark data (euphemistic drift $\gg$ dramatic drift for Claude; roughly symmetric drift for the Gemini family) predicts that the danger is asymmetric: systems trained to resist dramatic exaggeration may remain fully vulnerable to calm understatement. The quiet heart attack is the adversarial input that the corruption tensor&rsquo;s anisotropy leaves undefended.</p>
 <hr />
 <h2 id="technical-appendix">Technical Appendix</h2>
