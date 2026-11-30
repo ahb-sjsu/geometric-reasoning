@@ -328,11 +328,11 @@ The empirical crossings are now vivid:
 
 ### 10.7.2 Why Crossings Are Structural
 
-These crossings are not accidental. They arise because the capabilities being measured are *geometrically independent* --- they correspond to different dimensions of the reasoning manifold, supported by different components of the model architecture, and optimized under different training pressures.
+These crossings are not accidental. They arise because the capabilities being measured are *geometrically distinct* --- they correspond to different dimensions of the reasoning manifold, supported by different components of the model architecture, and optimized under different training pressures. Distinct is not statistically independent: the two capabilities of Crossing 2, self-monitoring and strategy selection, move in opposite directions across the five models (correlation about $-0.98$, Section 9.5).
 
 Sycophancy resistance is a property of the objective function: whether the search optimizes for truth or for approval. Divided attention is a property of the resource allocation: whether the processing pipeline can be parallelized. These are unrelated architectural properties, and there is no reason to expect them to be correlated, let alone monotonically related.
 
-The Scalar Irrecoverability Theorem follows from this independence: when the dimensions are independent, the performance profiles of different models generically lie on the Pareto frontier (no model dominates any other), and projecting a Pareto frontier onto a line always reverses some pairwise orderings. The theorem is not a surprising discovery. It is the expected consequence of measuring genuinely multi-dimensional structure with enough resolution to see the dimensions.
+The Scalar Irrecoverability Theorem follows from this: when the dimensions are distinct, the performance profiles of different models generically lie on the Pareto frontier (no model dominates any other), and projecting a Pareto frontier onto a line always reverses some pairwise orderings. The theorem is not a surprising discovery. It is the expected consequence of measuring genuinely multi-dimensional structure with enough resolution to see the dimensions.
 
 ### 10.7.3 Implications for Robustness Assessment
 
@@ -360,7 +360,7 @@ The range of 0.16 (from 1.22 to 1.38) is narrow relative to the absolute deficit
 
 On the robustness surface, the selective-attention SNR appears as a *floor*: a region of the surface that is uniformly low regardless of which model is being evaluated. The floor constrains all models, and no amount of model-specific training has lifted any model significantly above it.
 
-**The ~38% recovery ceiling.** As documented in Chapter 9, Section 9.7, prompt-level metacognitive interventions recover approximately 38% of the displacement caused by heuristic corruption, across both the emotional anchoring (E2) and distractor resistance (A1) benchmarks, across all five models. The ceiling is set by the metacognitive control loop: the product of detection probability, correction probability, and navigation probability converges to approximately one-third regardless of which component is the bottleneck.
+**The ~38% recovery ceiling.** As documented in Chapter 9, Section 9.7, prompt-level metacognitive interventions restore approximately 38% of the verdicts displaced by heuristic corruption in the emotional anchoring benchmark (E2) and 39% in the distractor resistance benchmark (A1), on average over the five models; single models range from 20% to 73% in E2 and from 0% to 67% in A1 (Section 7.6). The ceiling is set by the metacognitive control loop: the product of detection probability, correction probability, and navigation probability converges to approximately two in five regardless of which component is the bottleneck.
 
 On the robustness surface, the recovery ceiling appears as a *boundary*: once a perturbation pushes performance below 62% of baseline, no prompt-level intervention can restore it to baseline. The robustness boundary at any point where the model's threshold has been exceeded is approximately $0.62 \times P(0)$ rather than $P(0)$ itself. The model can recover partially, but not fully, from any corruption severe enough to trigger the nonlinear regime.
 
@@ -388,7 +388,7 @@ The pattern of universal fragilities and model-specific strengths suggests a *la
 
 - **Layer 2 (Training-determined):** Model-specific strengths and weaknesses set by the specific training data, objective function, and alignment interventions. Claude's sycophancy immunity, Flash 3's parallel processing, Pro's calibration advantage --- these are all training-level features that differentiate models within the shared architecture.
 
-- **Layer 3 (Deployment-determined):** Context-specific robustness set by the prompt, the system message, and the interaction protocol. The ~38% recovery ceiling is the upper bound of this layer: prompt-level interventions can recover at most 38% of corruption-induced displacement.
+- **Layer 3 (Deployment-determined):** Context-specific robustness set by the prompt, the system message, and the interaction protocol. The ~38% recovery ceiling is the upper bound of this layer: prompt-level interventions can recover at most 38% of the verdicts that corruption displaces.
 
 **[Modeling Axiom.]** The robustness surface at any given point is the product of these three layers:
 

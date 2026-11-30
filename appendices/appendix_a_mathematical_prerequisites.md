@@ -204,7 +204,7 @@ A **subgroup** $H \leq G$ is a subset that is itself a group under the same oper
 
 **The symmetric group** $S_n$ is the group of all permutations of $\{1, 2, \ldots, n\}$, with composition as the group operation. It has order $|S_n| = n!$. In Section 14.1, $S_8$ acts on bit positions (permuting which bit is which), $S_{26}$ acts on the alphabet (permuting letters in a cipher), and $S_n$ acts on symbols (permuting symbol labels).
 
-**The dihedral group** $D_n$ is the group of symmetries of a regular $n$-gon, consisting of $n$ rotations and $n$ reflections, with order $|D_n| = 2n$. In Section 14.1, $D_8$ (often written $D_4$ in the convention that indexes by the polygon rather than the group order) acts on 2D grids by rotation and reflection. The Hohfeldian $D_4$ of Section 8.8 acts on the four-element set $\{O, C, L, N\}$ (Obligation, Claim, Liberty, No-Right) by the symmetries of the Hohfeldian square.
+**The dihedral group** $D_n$ is the group of symmetries of a regular $n$-gon, consisting of $n$ rotations and $n$ reflections, with order $|D_n| = 2n$. In Section 14.1, $D_8$ (often written $D_4$ in the convention that indexes by the polygon rather than the group order) acts on 2D grids by rotation and reflection. The *Geometric Ethics* programme once used $D_4$ as the group of the four Hohfeldian positions $\{O, C, L, N\}$ (Obligation, Claim, Liberty, No-Right); it withdrew it in version 1.25, and the group of the two demonstrated operations, the correlative and the negation, is the Klein four-group $V_4$ (Section 8.7).
 
 **The cyclic group** $\mathbb{Z}_n$ is the group of integers modulo $n$ under addition. $\mathbb{Z}_2 = \{0, 1\}$ acts as a binary flip: in Section 14.1, it is the bitwise complement operation.
 

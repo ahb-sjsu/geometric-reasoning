@@ -196,7 +196,7 @@ These findings are suggestive but not conclusive. The brain is not a digital com
 
 ## 15.5 Alignment: Can We Shape Heuristics Without Breaking Them?
 
-Chapter 11 established that alignment decomposes into three geometric problems: objective alignment, heuristic quality, and metacognitive calibration. Of these, heuristic shaping --- training interventions that improve the heuristic field's geometry --- was identified as the most tractable. But heuristic shaping faces a fundamental tension that Chapter 11 named the *dual binding problem*: the heuristic must be simultaneously powerful and constrained.
+Chapter 11 established that alignment decomposes into three geometric problems: objective alignment, heuristic quality, and metacognitive calibration. Of these, heuristic shaping --- training interventions that improve the heuristic field's geometry --- was identified as the most tractable. But heuristic shaping faces a fundamental tension, which Chapter 11 calls the heuristic power--safety tension (Section 11.5) and this section calls the *dual binding problem*: the heuristic must be simultaneously powerful and constrained. It is a different problem from the dual binding problem of Section 11.6 (Definition 11.7), in which the AI must stay within its safety boundary and its operators within their governance boundary.
 
 ### The Dual Binding Problem Revisited
 

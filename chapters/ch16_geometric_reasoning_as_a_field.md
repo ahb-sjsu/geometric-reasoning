@@ -32,7 +32,7 @@ The theoretical contribution is a mathematical vocabulary for reasoning quality.
 - **The reasoning manifold** $(M, g)$: a Riemannian manifold whose points are reasoning states and whose metric $g_{ij}$ defines the cost of transitioning between states (Chapter 2).
 - **The heuristic field** $h: M \to \mathbb{R}$: a scalar field that estimates the cost-to-go from each state to the goal, guiding the search process (Chapter 3).
 - **The geodesic** $\gamma^*$: the length-minimizing path on $M$, representing the ideal reasoning trajectory --- the most efficient route from question to answer (Chapter 4).
-- **Geodesic deviation** $\Delta(\gamma, \gamma^*) = \int_0^1 d(\gamma(t), \gamma^*(t)) \, dt$: the integrated distance between the actual reasoning trajectory $\gamma$ and the geodesic $\gamma^*$, measuring how far the reasoning deviates from optimality (Chapter 4).
+- **Geodesic deviation** $\Delta(\gamma, \gamma^*) = \mathcal{L}[\gamma] - \mathcal{L}[\gamma^*]$: the excess of the cost of the actual reasoning trajectory $\gamma$ over the cost of the geodesic $\gamma^*$, measuring how far the reasoning deviates from optimality (Chapter 4, Definition 4.2).
 - **The gauge group** $G$: the group of transformations that change the surface representation of a problem without changing its content, defining which inputs should produce identical outputs (Chapter 8).
 - **The Bond Invariance Principle** (BIP): the requirement that reasoning be gauge-invariant --- that the output depend only on the equivalence class $[x] \in M/G$, not on the representative $x$ (Chapter 8).
 
@@ -222,7 +222,7 @@ The engineering frontier extends in several directions. Can geometric analysis g
 
 ### Alignment-Relevant
 
-The theory would contribute to AI alignment by providing mathematical tools for specifying, measuring, and enforcing alignment properties. Chapter 11 showed that the Bond Invariance Principle gives a necessary condition for alignment that is both theoretically grounded and empirically testable. The dual binding problem (Section 11.5) identified the central tension in heuristic shaping.
+The theory would contribute to AI alignment by providing mathematical tools for specifying, measuring, and enforcing alignment properties. Chapter 11 showed that the Bond Invariance Principle gives a necessary condition for alignment that is both theoretically grounded and empirically testable. The heuristic power--safety tension (Section 11.5), which Section 15.5 calls the dual binding problem, identified the central tension in heuristic shaping.
 
 The alignment frontier is the most important and the most difficult. The geometric framework provides diagnostic tools --- we can identify *which* geometric properties of a system are misaligned. But diagnosis is not treatment. The open problems of Chapter 15.5 --- Can we edit the heuristic field? Can we characterize the alignment tax? Can we satisfy the dual binding? --- are the questions that matter most, and they remain unanswered.
 
@@ -235,7 +235,7 @@ The long-term research program, then, consists of four open frontiers:
 3. **Evaluation**: Design benchmarks that definitively distinguish reasoning from retrieval and that probe geometric properties at multiple scales.
 4. **Alignment**: Develop geometric tools for shaping heuristics that satisfy the dual binding --- powerful in permitted directions, constrained in forbidden ones.
 
-These frontiers are not independent. Progress on mechanisms (measuring the heuristic from activations) enables progress on evaluation (distinguishing search from retrieval by examining internal dynamics). Progress on theory (identifying the correct geometric structure) enables progress on alignment (knowing the mathematical structure of the dual binding constraint). The frontiers are coupled, and advances on any one will accelerate progress on the others.
+These frontiers are not independent. Progress on mechanisms (measuring the heuristic from activations) enables progress on evaluation (distinguishing search from retrieval by examining internal dynamics). Progress on theory (identifying the correct geometric structure) enables progress on alignment (knowing the mathematical structure of the dual binding of item 4). The frontiers are coupled, and advances on any one will accelerate progress on the others.
 
 ---
 
@@ -243,7 +243,7 @@ These frontiers are not independent. Progress on mechanisms (measuring the heuri
 
 The geodesic is the ideal. It is the shortest path, the most efficient trajectory, the path a perfect reasoner would take through the space of possibilities. No real system --- biological or artificial --- follows the geodesic exactly. Every real trajectory deviates, wanders, backtracks, gets stuck. The heuristic field that guides the search is imperfect: it overestimates here, underestimates there, points in the wrong direction in places, goes flat in others.
 
-But the geodesic exists. It is a mathematical object, well-defined on the reasoning manifold, computable in principle and approximately computable in practice. And the deviation from it is measurable: the geodesic deviation integral $\Delta(\gamma, \gamma^*)$ is a number, not a vague impression, and it can be decomposed into contributions from different sources --- heuristic corruption, objective misalignment, metacognitive failure, capacity limitations.
+But the geodesic exists. It is a mathematical object, well-defined on the reasoning manifold, computable in principle and approximately computable in practice. And the deviation from it is measurable: the geodesic deviation $\Delta(\gamma, \gamma^*)$ is a number, not a vague impression, and it can be decomposed into contributions from different sources --- heuristic corruption, objective misalignment, metacognitive failure, capacity limitations.
 
 This is what the geometric framework offers: a mathematical structure that takes the ideal seriously, measures deviation from it precisely, and diagnoses the sources of deviation in terms of specific geometric properties. The ideal is not a demand for perfection. It is a coordinate system for understanding imperfection.
 

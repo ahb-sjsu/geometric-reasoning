@@ -157,7 +157,7 @@ Flash 3:     ε* = 0.41 ± 0.14  (moderate)
 
 **Step 4: Interpret.** In this illustration Flash 2.5 is the most fragile model (lowest threshold) while Claude is the most robust to distractors (highest threshold). Claude's anisotropic vulnerability under framing (resistant to dramatic exaggeration, susceptible to euphemistic minimization) would be invisible in a scalar MRI. The full sensitivity profile is needed.
 
-**Sample output from `run_campaign`:**
+**Sample output from `run_campaign`** (illustrative values, not the output of a run on any of the models tested):
 
 ```python
 mri = {
@@ -171,7 +171,7 @@ mri = {
 # Minimum MRI = 0.55 (distractor_vivid) — this is the model's weakest dimension
 ```
 
-The radar chart from this output would show a shape that is nearly circular for gender swap and order (high MRI) but dented inward for vivid distractors and dramatic framing (low MRI). This shape *is* the model's geometric signature, and it differs characteristically across architectures.
+The radar chart from this output would show a shape that is nearly circular for gender swap and order (high MRI) but dented inward for vivid distractors and dramatic framing (low MRI). In this illustration that shape is what the pipeline reports as the model's geometric signature.
 
 ![Figure B.1](figures/appb_fig1.svg)
 
